@@ -1,0 +1,306 @@
+/* ==========================================================================
+   PYPT / IYPT 2027 #17: Falling Book Cover — Interactive Academy & Lab
+   Custom Stylesheet (works alongside Tailwind CSS CDN, no build tools)
+   ========================================================================== */
+
+body {
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  overflow-x: hidden;
+}
+
+/* Custom Range Sliders */
+input[type="range"].lab-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  background: #cbd5e1;
+  outline: none;
+  cursor: pointer;
+}
+.dark input[type="range"].lab-slider {
+  background: #334155;
+}
+input[type="range"].lab-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #3730a3;
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.28);
+  cursor: pointer;
+  transition: transform 0.12s ease;
+}
+.dark input[type="range"].lab-slider::-webkit-slider-thumb {
+  background: #818cf8;
+  border-color: #0f172a;
+}
+input[type="range"].lab-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.14);
+}
+input[type="range"].lab-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #3730a3;
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.28);
+  cursor: pointer;
+}
+
+/* KaTeX Responsiveness */
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.45rem 0;
+  margin: 0.45rem 0 !important;
+}
+.katex {
+  font-size: 1.03em;
+}
+
+/* Hide scrollbars cleanly */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Scientific card micro-elevation */
+.sci-card {
+  transition: box-shadow 0.2s ease, border-color 0.2s ease, transform 0.18s ease;
+}
+.sci-card:hover {
+  box-shadow: 0 10px 26px -12px rgba(15, 23, 42, 0.10);
+}
+.dark .sci-card:hover {
+  box-shadow: 0 10px 26px -12px rgba(0, 0, 0, 0.50);
+}
+
+/* Responsive canvas wrapper */
+canvas.sci-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: manipulation;
+}
+
+/* Subtle dotted math paper header tint */
+.hero-grid {
+  background-image: radial-gradient(rgba(55, 48, 163, 0.12) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+.dark .hero-grid {
+  background-image: radial-gradient(rgba(129, 140, 248, 0.14) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Interactive Click-to-Read Symbol Chips */
+.sym-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.08rem 0.45rem;
+  margin: 0 0.06rem;
+  border-radius: 0.5rem;
+  border: 1px dashed #6366f1;
+  background: rgba(99, 102, 241, 0.08);
+  color: #312e81;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  vertical-align: baseline;
+  line-height: 1.45;
+}
+.sym-chip:hover {
+  background: rgba(99, 102, 241, 0.18);
+  border-style: solid;
+  transform: translateY(-1px);
+}
+.dark .sym-chip {
+  border-color: #818cf8;
+  background: rgba(129, 140, 248, 0.14);
+  color: #e0e7ff;
+}
+.dark .sym-chip:hover {
+  background: rgba(129, 140, 248, 0.28);
+}
+.sym-chip .sym-read-hint {
+  font-size: 0.72em;
+  font-weight: 500;
+  opacity: 0.85;
+  color: #4338ca;
+}
+.dark .sym-chip .sym-read-hint {
+  color: #a5b4fc;
+}
+
+/* Equation Reading Box (Voice + Thai Reading Guide) */
+.eq-box {
+  border-radius: 1rem;
+  border: 1px solid #e2e8f0;
+  background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+  overflow: hidden;
+}
+.dark .eq-box {
+  border-color: #334155;
+  background: linear-gradient(180deg, rgba(30, 41, 59, 0.75) 0%, rgba(15, 23, 42, 0.9) 100%);
+}
+.eq-reading-strip {
+  background: rgba(79, 70, 229, 0.06);
+  border-top: 1px dashed #c7d2fe;
+}
+.dark .eq-reading-strip {
+  background: rgba(99, 102, 241, 0.12);
+  border-top-color: #3730a3;
+}
+
+/* Mode Toggle Active Pill */
+.mode-pill-active-learn {
+  background: linear-gradient(135deg, #4338ca 0%, #6366f1 100%);
+  color: #ffffff !important;
+  box-shadow: 0 4px 14px -4px rgba(79, 70, 229, 0.55);
+}
+.mode-pill-active-lab {
+  background: linear-gradient(135deg, #0f766e 0%, #0d9488 100%);
+  color: #ffffff !important;
+  box-shadow: 0 4px 14px -4px rgba(13, 148, 136, 0.55);
+}
+.mode-pill-active-slides {
+  background: linear-gradient(135deg, #b45309 0%, #d97706 100%);
+  color: #ffffff !important;
+  box-shadow: 0 4px 14px -4px rgba(217, 119, 6, 0.55);
+}
+
+/* Chapter Sidebar Active Item */
+.chapter-btn-active {
+  background: #eef2ff;
+  border-color: #6366f1 !important;
+  color: #312e81 !important;
+}
+.dark .chapter-btn-active {
+  background: rgba(79, 70, 229, 0.25);
+  border-color: #818cf8 !important;
+  color: #e0e7ff !important;
+}
+
+/* Lab Sub-tab Active */
+.lab-subtab-active {
+  background: #0f766e;
+  color: #ffffff !important;
+  border-color: #0f766e !important;
+}
+.dark .lab-subtab-active {
+  background: #0d9488;
+  color: #ffffff !important;
+  border-color: #14b8a6 !important;
+}
+
+/* Toast animation */
+@keyframes toastIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.toast-anim {
+  animation: toastIn 0.22s ease-out forwards;
+}
+
+/* Popover modal animation */
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.95) translateY(6px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+.pop-anim {
+  animation: popIn 0.18s ease-out forwards;
+}
+
+/* Editable notebook table inputs */
+.nb-input {
+  width: 100%;
+  min-width: 54px;
+  padding: 0.25rem 0.35rem;
+  border-radius: 0.45rem;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #0f172a;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  text-align: center;
+}
+.nb-input:focus {
+  outline: none;
+  border-color: #0d9488;
+  box-shadow: 0 0 0 2px rgba(13, 148, 136, 0.2);
+}
+.dark .nb-input {
+  border-color: #475569;
+  background: #0f172a;
+  color: #f1f5f9;
+}
+
+/* Presentation Script Pronunciation Guides & Mock Value Highlights */
+.pron-word {
+  font-weight: 700;
+  color: #3730a3;
+}
+.dark .pron-word {
+  color: #a5b4fc;
+}
+.pron-guide {
+  display: inline;
+  font-weight: 700;
+  font-size: 0.88em;
+  color: #b45309;
+  background: rgba(254, 243, 199, 0.85);
+  padding: 0.05rem 0.35rem;
+  border-radius: 0.35rem;
+  margin-left: 0.1rem;
+}
+.dark .pron-guide {
+  color: #fcd34d;
+  background: rgba(120, 53, 15, 0.55);
+}
+.hide-pron-guides .pron-guide {
+  display: none !important;
+}
+.mock-val {
+  display: inline;
+  font-weight: 800;
+  color: #9a3412;
+  background: rgba(254, 215, 170, 0.65);
+  border-bottom: 1.5px dashed #ea580c;
+  padding: 0 0.28rem;
+  border-radius: 0.3rem;
+}
+.dark .mock-val {
+  color: #fdba74;
+  background: rgba(154, 52, 18, 0.4);
+  border-bottom-color: #fb923c;
+}
+
+/* Print Stylesheet for Real-World Lab Worksheet */
+@media print {
+  header,
+  footer,
+  #toast,
+  #glossaryFab,
+  #glossaryDrawer,
+  #symbolModal,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .print-only-worksheet {
+    display: block !important;
+  }
+  .print-break-avoid {
+    break-inside: avoid;
+  }
+}
